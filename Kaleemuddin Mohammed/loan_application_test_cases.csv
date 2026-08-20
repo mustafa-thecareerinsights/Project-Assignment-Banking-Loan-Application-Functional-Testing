@@ -1,0 +1,33 @@
+Test Case ID,Module,Scenario,Test Steps,Expected Result,Actual Result,Status,Priority
+TC-LOAN-001,Registration,Verify registration page loads,Open registration page,Page loads with all required fields,Page loaded successfully,Pass,High
+TC-LOAN-002,Registration,Register with valid details,"Enter valid name, email, phone, password and submit",Account created successfully,Account created and confirmation displayed,Pass,High
+TC-LOAN-003,Registration,Register with duplicate email,Use already registered email,Duplicate email error displayed,Error message displayed correctly,Pass,High
+TC-LOAN-004,Registration,Register with invalid phone number,Enter alphabetic characters in phone field,Invalid phone number error shown,Invalid phone accepted in one scenario,Fail,High
+TC-LOAN-005,Login,Login with valid credentials,Enter valid email and password,User logged in and redirected to dashboard,Login successful,Pass,High
+TC-LOAN-006,Login,Login with wrong password,Enter valid email and incorrect password,Invalid credentials error shown,Error message displayed,Pass,High
+TC-LOAN-007,Login,Login with empty fields,Submit login form with blank fields,Required field errors displayed,Required field errors appeared,Pass,High
+TC-LOAN-008,Loan Application,Submit loan application with valid data,Fill all loan fields with valid data and submit,Application submitted with reference number,Application submitted with reference number,Pass,High
+TC-LOAN-009,Loan Application,Submit with missing mandatory fields,Leave required fields empty and submit,Validation errors for all required fields,Validation errors displayed,Pass,High
+TC-LOAN-010,Loan Application,Verify loan amount range validation,Enter loan amount below minimum threshold,Minimum loan amount error shown,Error displayed correctly,Pass,Medium
+TC-LOAN-011,Loan Application,Verify loan amount exceeds maximum,Enter loan amount above maximum limit,Maximum loan amount error shown,Amount accepted without validation,Fail,High
+TC-LOAN-012,KYC Upload,Upload valid KYC document,Upload valid PDF document under 5MB,Document uploaded successfully,Upload successful,Pass,High
+TC-LOAN-013,KYC Upload,Upload invalid file format,Upload a .exe file,Invalid file format error shown,Error displayed correctly,Pass,High
+TC-LOAN-014,KYC Upload,Upload file exceeding size limit,Upload file larger than 5MB,File size error shown,File size error displayed,Pass,Medium
+TC-LOAN-015,KYC Upload,Upload without selecting file,Click upload without selecting file,Please select a file message shown,No validation message shown,Fail,Medium
+TC-LOAN-016,Loan Eligibility,Verify eligible customer,Enter income 80000 credit score 750 age 30,Customer marked as eligible,Eligibility confirmed,Pass,High
+TC-LOAN-017,Loan Eligibility,Verify ineligible - low income,Enter income 15000 credit score 700 age 28,Customer marked as not eligible,Ineligibility message displayed,Pass,High
+TC-LOAN-018,Loan Eligibility,Verify ineligible - low credit score,Enter income 60000 credit score 500 age 35,Customer marked as not eligible,Ineligibility message displayed,Pass,High
+TC-LOAN-019,Loan Eligibility,Verify age below minimum,Enter age 17 with valid income and credit,Underage error message shown,Error message displayed,Pass,Medium
+TC-LOAN-020,EMI Calculator,Verify EMI calculation accuracy,Enter loan 500000 rate 10% tenure 12 months,EMI approximately 43957,EMI calculated as 43957,Pass,High
+TC-LOAN-021,EMI Calculator,Verify EMI with zero interest,Enter loan 100000 rate 0% tenure 10 months,EMI should be 10000,EMI calculated correctly,Pass,Medium
+TC-LOAN-022,EMI Calculator,Verify EMI with invalid inputs,Enter negative loan amount,Validation error shown,Error displayed correctly,Pass,Medium
+TC-LOAN-023,Loan Approval,Verify approval workflow,Submit application with eligible criteria,Loan status changes to Approved,Status changed to Approved,Pass,High
+TC-LOAN-024,Loan Rejection,Verify rejection workflow,Submit application with ineligible criteria,Loan status changes to Rejected with reason,Status changed to Rejected with reason,Pass,High
+TC-LOAN-025,Notifications,Verify email on submission,Submit a new loan application,Confirmation email sent,Email received,Pass,High
+TC-LOAN-026,Notifications,Verify SMS on approval,Approve a loan application,SMS notification sent,SMS sent successfully,Pass,Medium
+TC-LOAN-027,Notifications,Verify email on rejection,Reject a loan application,Rejection email sent with reason,Email sent with reason,Pass,Medium
+TC-LOAN-028,Notifications,Verify notification for missing email,Process application with blank email,System handles gracefully,System logged error no crash,Pass,Medium
+TC-LOAN-029,Mobile,Verify loan form on mobile,Open loan form at 375px width,Form fields properly aligned,Submit button overlaps terms text,Fail,Medium
+TC-LOAN-030,Cross Browser,Verify on Firefox,Open loan application on Firefox,All functions work correctly,All functions working,Pass,Medium
+TC-LOAN-031,Cross Browser,Verify on Edge,Open loan application on Edge,All functions work correctly,All functions working,Pass,Medium
+TC-LOAN-032,Cross Browser,Verify on Safari,Open loan application on Safari,All functions work correctly,Date picker renders differently but functional,Pass,Low
